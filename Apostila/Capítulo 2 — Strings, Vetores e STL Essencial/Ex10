@@ -1,0 +1,31 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> lista(n);
+    int maior = 0;
+
+    for (int i = 0; i < n; i++) {
+        cin >> lista[i];
+        if (lista[i] > maior) {
+            maior = lista[i];
+        }
+    }
+
+    vector<int> freq(maior + 1, 0);
+
+    for (int x : lista) {
+        freq[x]++;
+    }
+
+    for (int i = 0; i <= maior; i++) {
+        if (freq[i] > 0) {
+            cout << i << ":" << freq[i] << '\n';
+        }
+    }
+
+    return 0;
+}

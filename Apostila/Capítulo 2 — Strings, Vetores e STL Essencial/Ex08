@@ -1,0 +1,17 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    string frase;
+    string substring = "aco";
+
+    getline(cin, frase);
+
+    if (frase.find(substring) != string::npos) {
+        cout << "Sim";
+    } else {
+        cout << "Nao";
+    }
+
+    return 0;
+}

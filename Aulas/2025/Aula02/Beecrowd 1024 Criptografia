@@ -1,0 +1,39 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int n;
+    if (!(cin >> n)) return 0;
+    cin.ignore();
+
+    string text;
+    vector<string> cript(n); 
+
+    for (int i = 0; i < n; i++) {
+        getline(cin, text);
+
+        for (int j = 0; j < (int)text.length(); j++) {
+            if (isalpha(text[j])) {
+                text[j] += 3;
+            }
+        }
+
+        reverse(text.begin(), text.end());
+
+        int metade = text.length() / 2;
+        for (int j = metade; j < (int)text.length(); j++) {
+            text[j] -= 1;
+        }
+
+        cript[i] = text;
+    }
+
+    for (int i = 0; i < n; i++) {
+        cout << cript[i] << '\n';
+    }
+
+    return 0;
+}
